@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>🇯🇵 Японские технологии | Путь в будущее</title>
+    <!-- Font Awesome 6 (Free CDN) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Modern Japanese & Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* better for slides */
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            background: #0A0C12;
+            overflow: hidden;
+            height: 100vh;
+            width: 100%;
+            color: #eceff4;
+        }
+
+        /* SLIDER CONTAINER */
+        .presentation-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .slides-wrapper {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            will-change: transform;
+        }
+
+        .slide {
+            flex: 0 0 100%;
+            height: 100%;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            padding: 2rem 3rem;
+            position: relative;
+            background: radial-gradient(circle at 20% 30%, rgba(20, 25, 45, 0.9), #05070c);
+            backdrop-filter: blur(0px);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* custom scroll */
+        .slide::-webkit-scrollbar {
+            width: 5px;
+        }
+        .slide::-webkit-scrollbar-track {
+            background: #1e2436;
+        }
+        .slide::-webkit-scrollbar-thumb {
+            background: #ff3a4d;
+            border-radius: 10px;
+        }
+
+        /* content styling */
+        .content {
+            max-width: 1300px;
+            margin: 0 auto;
+            animation: fadeUp 0.6s ease-out;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 4.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFFFFF, #FF5F6D, #FFC371);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            border-left: 5px solid #ff3a4d;
+            padding-left: 1rem;
+            display: inline-block;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin: 1.5rem 0 0.8rem 0;
+            color: #FFC371;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.85;
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+        .grid-2, .grid-3 {
+            display: grid;
+            gap: 1.8rem;
+            margin: 2rem 0;
+        }
+        .grid-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+        .grid-3 { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+
+        .card {
+            background: rgba(15, 20, 35, 0.65);
+            backdrop-filter: blur(8px);
+            border-radius: 2rem;
+            padding: 1.6rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 90, 110, 0.4);
+            background: rgba(25, 32, 55, 0.8);
+        }
+        .card i {
+            font-size: 2.5rem;
+            color: #ff5f6d;
+            margin-bottom: 1rem;
+        }
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #FFC371;
+        }
+        .badge {
+            background: #ff3a4d20;
+            color: #ff8a9e;
+            border-radius: 40px;
+            padding: 0.2rem 0.8rem;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-bottom: 1rem;
+            letter-spacing: 0.5px;
+        }
+        hr {
+            border-color: #2c324a;
+            margin: 1.5rem 0;
+        }
+        .quotes {
+            font-style: italic;
+            border-left: 3px solid #ff3a4d;
+            padding-left: 1.5rem;
+            background: #0f1422;
+            border-radius: 1rem;
+            padding: 1.2rem;
+            margin: 1.5rem 0;
+        }
+        .tech-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1.2rem;
+        }
+        .tech-tag {
+            background: #1e293b;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Navigation */
+        .nav-btn {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(8px);
+            border: none;
+            color: white;
+            font-size: 2rem;
+            padding: 1rem 1.2rem;
+            border-radius: 60px;
+            cursor: pointer;
+            z-index: 100;
+            transition: 0.2s;
+            width: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .nav-btn:hover {
+            background: #ff3a4d;
+            transform: translateY(-50%) scale(1.05);
+        }
+        .prev { left: 20px; }
+        .next { right: 20px; }
+        .dots {
+            position: fixed;
+            bottom: 25px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            z-index: 100;
+        }
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 10px;
+            background: #7e8aa8;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .dot.active {
+            width: 28px;
+            background: #ff3a4d;
+        }
+        .slide-counter {
+            position: fixed;
+            bottom: 20px;
+            right: 25px;
+            background: #00000066;
+            padding: 5px 12px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-family: monospace;
+            letter-spacing: 1px;
+            backdrop-filter: blur(4px);
+            z-index: 100;
+        }
+        @media (max-width: 800px) {
+            .slide { padding: 1.5rem; }
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 1.8rem; }
+            .grid-2, .grid-3 { gap: 1rem; }
+            .nav-btn { padding: 0.6rem 1rem; font-size: 1.5rem; width: 40px; }
+        }
+        footer {
+            margin-top: 3rem;
+            opacity: 0.6;
+            text-align: center;
+            font-size: 0.8rem;
+        }
+        .icon-jp {
+            font-size: 2.2rem;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 3px;
+            background: #2a2f45;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 200;
+        }
+        .progress-fill {
+            height: 3px;
+            background: linear-gradient(90deg, #ff5f6d, #ffc371);
+            width: 0%;
+            transition: width 0.3s;
+        }
+    </style>
+</head>
+<body>
+<div class="presentation-container">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="slides-wrapper" id="slidesWrapper">
+        <!-- SLIDE 1 - TITLE -->
+        <div class="slide">
+            <div class="content" style="display: flex; flex-direction: column; justify-content: center; min-height: 90%;">
+                <span class="badge"><i class="fas fa-microchip"></i> 日本の技術</span>
+                <h1 style="font-size: 5rem; margin-top: 0.5rem;">Японские технологии</h1>
+                <div style="font-size: 1.7rem; font-weight: 300; margin: 0.8rem 0;">Искусство инноваций &nbsp;•&nbsp; 最先端</div>
+                <div class="subtitle">От робототехники до квантовых вычислений — путь страны восходящего солнца к технологическому лидерству</div>
+                <div class="quotes" style="max-width: 700px;">
+                    <i class="fas fa-quote-left" style="margin-right: 10px; color:#ff5f6d;"></i> ものづくり (Monodzukuri) — дух мастерства и стремление к совершенству.
+                </div>
+                <div class="tech-strip" style="margin-top: 2rem;">
+                    <span class="tech-tag"><i class="fas fa-robot"></i> Робототехника</span>
+                    <span class="tech-tag"><i class="fas fa-train"></i> Синкансэн</span>
+                    <span class="tech-tag"><i class="fas fa-car"></i> Водородные авто</span>
+                    <span class="tech-tag"><i class="fas fa-gamepad"></i> Игровая индустрия</span>
+                </div>
+                <footer>← стрелки / клик по точкам → &nbsp;&nbsp; | &nbsp; Япония: 3-й в мире по расходам на НИОКР</footer>
+            </div>
+        </div>
+
+        <!-- SLIDE 2 - Исторический путь / Электронное чудо -->
+        <div class="slide">
+            <div class="content">
+                <h2><i class="fas fa-history icon-jp"></i> Технологический ренессанс</h2>
+                <div class="subtitle">От послевоенного восстановления до глобального инновационного центра</div>
+                <div class="grid-2">
+                    <div class="card"><i class="fas fa-cassette-tape"></i><h3>Sony Walkman (1979)</h3><p>Революция в личном аудио, изменившая мир. Первый портативный кассетный плеер.</p><span class="stat-number">400 млн+</span><p> продано по всему миру</p></div>
+                    <div class="card"><i class="fas fa-gamepad"></i><h3>Nintendo Famicom (1983)</h3><p>Заложила основы современной игровой индустрии. Япония → игровая сверхдержава.</p><span class="stat-number">61.9 млн</span><p> консолей NES / Famicom</p></div>
+                    <div class="card"><i class="fas fa-qrcode"></i><h3>QR-код (1994)</h3><p>Разработан Denso Wave, дочерней компанией Toyota. Ключевая технология логистики и платежей.</p><i class="fas fa-globe"></i> Используется миллиарды раз в день</div>
+                </div>
+                <div class="quotes">Изобретение компакт-диска (CD), Blu-ray, флэш-памяти — фундамент цифровой эпохи. Транзисторные радиоприемники Sony сделали технологии доступными.</div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3 - Робототехника: андроиды и промышленность -->
+        <div class="slide">
+            <div class="content">
+                <h2><i class="fas fa-robot"></i> Роботизированная нация</h2>
+                <div class="subtitle">Больше роботов на душу населения, чем где-либо в мире</div>
+                <div class="grid-3">
+                    <div class="card"><i class="fas fa-android"></i><h3>ASIMO (Honda)</h3><p>Первый в мире двуногий робот, способный бегать, подниматься по лестнице. Символ японской робототехники.</p></div>
+                    <div class="card"><i class="fas fa-dog"></i><h3>AIBO (Sony)</h3><p>Робот-собака с ИИ, эмоциональная связь. Инновации в социальной робототехнике.</p></div>
+                    <div class="card"><i class="fas fa-industry"></i><h3>Fanuc</h3><p>Мировой лидер промышленных роботов. Автоматизация заводов Toyota, Nissan, Subaru.</p><span class="stat-number">~47%</span><p> мирового рынка CNC и роботов</p></div>
+                </div>
+                <div class="tech-strip"><span class="tech-tag">Pepper (SoftBank)</span><span class="tech-tag">Robear — сиделка</span><span class="tech-tag">HRP-5P — строительный робот</span></div>
+                <p>Согласно IFR, в Японии 364 промышленных роботов на 10 000 рабочих — высочайшая плотность в мире.</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 4 - Автомобильные инновации: гибриды, водород, автономность -->
+        <div class="slide">
+            <div class="content">
+                <h2><i class="fas fa-car-side"></i> Будущее мобильности</h2>
+                <div class="grid-2">
+                    <div class="card"><i class="fas fa-charging-station"></i><h3>Toyota Prius (1997)</h3><p>Первый серийный гибридный автомобиль. Снижение выбросов CO2 икона эко-технологий.</p><span class="stat-number">20 млн+</span><p> продано по всему миру</p></div>
+                    <div class="card"><i class="fas fa-water"></i><h3>Toyota Mirai</h3><p>Водородный электромобиль. Заправка за 5 минут, запас хода до 650 км. Япония строит водородное общество.</p></div>
+                    <div class="card"><i class="fas fa-microchip"></i><h3>Honda Sensing</h3><p>Передовые системы ADAS и автономное вождение Level 3. Разработка беспилотных такси.</p></div>
+                </div>
+                <div class="quotes">Honda NSX — гибридный суперкар с технологией Sport Hybrid SH-AWD. Япония — родина CVT, электромобилей ранних поколений и инноваций в аккумуляторах.</div>
+            </div>
+        </div>
+
+        <!-- SLIDE 5 - Электроника и гаджеты -->
+        <div class="slide">
+            <div class="content">
+                <h2><i class="fas fa-mobile-alt"></i> Гаджеты, которые изменили мир</h2>
+                <div class="grid-3">
+                    <div class="card"><i class="fas fa-playstation"></i><h3>Sony PlayStation</h3><p>Доминирование в игровой индустрии. PlayStation 2 — самая продаваемая консоль в истории (155 млн).</p></div>
+                    <div class="card"><i class="fas fa-camera"></i><h3>Nikon & Canon</h3><p>Лидеры оптики, зеркальных и беззеркальных камер. Японское качество объективов.</p></div>
+                    <div class="card"><i class="fas fa-tv"></i><h3>Sharp / Sony Bravia</h3><p>8K-телевизоры, мини-светодиоды, OLED-панели, технологии отображения будущего.</p></div>
+                </div>
+                <div class="tech-strip"><span class="tech-tag">Nintendo Switch (125 млн+)</span><span class="tech-tag">Tamagotchi (90-е хиты)</span><span class="tech-tag">Карты памяти SD (Toshiba)</span></div>
+            </div>
+        </div>
+
+        <!-- SLIDE 6 - Синкансэн и инфраструктура умного города -->
+        <div class="slide">
+            <div class="content">
+                <h2><i class="fas fa-bullet-train"></i> Синкансэн — эталон скорости и пунктуальности</h2>
+                <div class="grid-2">
+                    <div class="card"><i class="fas fa-clock"></i><h3>Среднее опоздание</h3><p class="stat-number">0,9 секунды</p><p>включая природные катаклизмы. Система управления поездами ATC.</p></div>
+                    <div class="card"><i class="fas fa-magnet"></i><h3>Маглев (JR Central)</h3><p>Скорость 603 км/ч — рекорд для поездов. Линия Токио-Нагоя (2027).</p></div>
+                    <div class="card"><i class="fas fa-building"></i><h3>Сейсмостойкие технологии</h3><p>Амортизаторы, маятниковые системы, небоскребы, выдерживающие землетрясения 9 баллов.</p></div>
+                </div>
+                <p>Умные города Toyota Woven City у подножия Фудзи — тестовая экосистема для ИИ, роботов и автономного транспорта.</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 7 - Искусственный интеллект и роботизация услуг -->
+        <div class="slide">
+            <div class="content">
+                <h2><i class="fas fa-brain"></i> AI & сервисные роботы</h2>
+                <div class="grid-3">
+                    <div class="card"><i class="fas fa-hotel"></i><h3>Роботы-портье</h3><p>Отель Henn-na (Нагасаки) — первый в мире с роботами-динозаврами на ресепшн, автоматизация номеров.</p></div>
+                    <div class="card"><i class="fas fa-robot"></i><h3>Lovot</h3><p>Робот-компаньон с эмоциональным ИИ. Уход за пожилыми, терапия аутизма.</p></div>
+                    <div class="card"><i class="fas fa-chalkboard-teacher"></i><h3>Образовательные AI</h3><p>Адаптивное обучение, цифровые наставники. Япония инвестирует в EdTech.</p></div>
+                </div>
+                <div class="quotes">Разработка человеко-подобных роботов T-HR3 от Toyota — удаленное управление, тактильная связь.</div>
+            </div>
+        </div>
+
+        <!-- SLIDE 8 - Космические технологии JAXA -->
+        <div class="slide">
+            <div class="content">
+                <h2><i class="fas fa-space-shuttle"></i> Космический рубеж: JAXA</h2>
+                <div class="grid-2">
+                    <div class="card"><i class="fas fa-asteroid"></i><h3>Хаябуса-2</h3><p>Миссия к астероиду Рюгу. Возврат образцов на Землю — инженерный подвиг: ионные двигатели, автономная посадка.</p></div>
+                    <div class="card"><i class="fas fa-satellite"></i><h3>KIBO модуль МКС</h3><p>Крупнейший лабораторный модуль МКС, эксперименты по материаловедению и биологии.</p></div>
+                    <div class="card"><i class="fas fa-moon"></i><h3>Лунные программы SLIM</h3><p>Точная посадка на Луну (2024) с погрешностью <100 м. Технология "умной посадки".</p></div>
+                </div>
+                <p><i class="fas fa-rocket"></i> Японская ракета H3 —下一代 — с конкурентной стоимостью доставки грузов на МКС и Луну.</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 9 - Прорывные исследования: кванты, бионика, нейротех -->
+        <div class="slide">
+            <div class="content">
+                <h2><i class="fas fa-flask"></i> Прорывы будущего</h2>
+                <div class="grid-3">
+                    <div class="card"><i class="fas fa-waveform"></i><h3>Квантовые компьютеры</h3><p>Riken & Fujitsu: 64-кубитный квантовый компьютер, интеграция с суперкомпьютером Fugaku.</p></div>
+                    <div class="card"><i class="fas fa-microscope"></i><h3>Биотех / iPS-клетки</h3><p>Нобелевская премия Синъя Яманаке — технология индуцированных плюрипотентных стволовых клеток.</p></div>
+                    <div class="card"><i class="fas fa-hand-peace"></i><h3>Экзоскелеты HAL</h3><p>Cyberdyne — первый в мире роботизированный костюм для реабилитации и усиления человека.</p></div>
+                </div>
+                <div class="tech-strip"><span class="tech-tag">Фотонический компьютер</span><span class="tech-tag">Графеновые сенсоры</span><span class="tech-tag">ИИ-диагностика рака</span></div>
+            </div>
+        </div>
+
+        <!-- SLIDE 10 - Повседневные технологии: Washlet, умный дом -->
+        <div class="slide">
+            <div class="content">
+                <h2><i class="fas fa-toilet"></i> Технологии для комфорта каждого</h2>
+                <div class="grid-2">
+                    <div class="card"><i class="fas fa-water"></i><h3>Washlet (Toto)</h3><p>Унитаз с подогревом сиденья, биде, сушкой, дезодорацией — японская гигиеническая революция.</p><span class="stat-number">80%</span><p> домохозяйств в Японии имеют Washlet.</p></div>
+                    <div class="card"><i class="fas fa-rice"></i><h3>Рисоварки с ИИ</h3><p>Zojirushi, технологии Fuzzy Logic: идеальный рис, мультиварки-дирижеры готовки.</p></div>
+                    <div class="card"><i class="fas fa-wind"></i><h3>Daikin & кондиционеры</h3><p>Инверторные технологии, системы очистки воздуха, энергоэффективность.</p></div>
+                </div>
+                <div class="quotes">Карманные электронные словари, автоматические вендинговые машины (самые плотные в мире) — японский прагматизм и забота.</div>
